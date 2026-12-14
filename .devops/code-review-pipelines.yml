@@ -147,6 +147,10 @@ stages:
               sed -i "s|^ECOMMERCE_HELPDESK_COMMANDS_COMMIT_SHA=.*$|ECOMMERCE_HELPDESK_COMMANDS_COMMIT_SHA=$(BRANCH_NAME)|" .env
             displayName: 'Change helpdesk-commands branch name ecommerce-local .env'
           - script: |
+              docker system prune -af --volumes
+              df -h
+              displayName: 'Free disk space'
+          - script: |
               docker compose up \
               storage \
               mongo \
