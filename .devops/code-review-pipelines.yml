@@ -149,7 +149,7 @@ stages:
           - script: |
               docker system prune -af --volumes
               df -h
-              displayName: 'Free disk space'
+            displayName: 'Free disk space'
           - script: |
               docker compose up \
               storage \
