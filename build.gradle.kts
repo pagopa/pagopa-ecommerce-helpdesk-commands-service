@@ -16,7 +16,7 @@ plugins {
 
 group = "it.pagopa.helpdeskcommands"
 
-version = "0.35.2"
+version = "0.35.3"
 
 description = "pagopa-helpdeskcommands-service"
 
