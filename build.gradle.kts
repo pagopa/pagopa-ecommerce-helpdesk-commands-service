@@ -48,7 +48,8 @@ val ecsLoggingVersion = "1.5.0"
 
 object Deps {
   const val mongoReactiveVersion = "3.5.0"
-  const val ecommerceCommonsVersion = "3.11.1"
+  const val ecommerceCommonsVersion =
+    "3.15.2-CHK-5182-add-http-client-factory-method-SNAPSHOT-07a8dab"
   const val ecommerceCommonsGitRef = ecommerceCommonsVersion
 }
 
@@ -207,40 +208,8 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("npg
   )
 }
 
-tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>(
-  "node-forwarder-api-v1"
-) {
-  generatorName.set("java")
-  remoteInputSpec.set(
-    "https://raw.githubusercontent.com/pagopa/pagopa-infra/refs/heads/main/src/domains/shared-app/api/node_forwarder_api/v1/_openapi.json.tpl"
-  )
-  outputDir.set(layout.buildDirectory.get().dir("generated").asFile.toString())
-  library.set("webclient")
-  generateApiDocumentation.set(false)
-  generateApiTests.set(false)
-  generateModelTests.set(false)
-  configOptions.set(
-    mapOf(
-      "swaggerAnnotations" to "false",
-      "openApiNullable" to "true",
-      "interfaceOnly" to "true",
-      "hideGenerationTimestamp" to "true",
-      "skipDefaultInterface" to "true",
-      "useSwaggerUI" to "false",
-      "reactive" to "true",
-      "useSpringBoot3" to "true",
-      "useJakartaEe" to "true",
-      "oas3" to "true",
-      "generateSupportingFiles" to "false"
-    )
-  )
-  modelPackage.set("it.pagopa.generated.nodeforwarder.v1.dto")
-  apiPackage.set("it.pagopa.generated.nodeforwarder.v1.dto")
-  modelNameSuffix.set("Dto")
-}
-
 tasks.withType<KotlinCompile> {
-  dependsOn("helpdeskcommands-v1", "npg-api", "node-forwarder-api-v1", "redirect-api-v1")
+  dependsOn("helpdeskcommands-v1", "npg-api", "redirect-api-v1")
   // kotlinOptions.jvmTarget = "21"
 }
 
