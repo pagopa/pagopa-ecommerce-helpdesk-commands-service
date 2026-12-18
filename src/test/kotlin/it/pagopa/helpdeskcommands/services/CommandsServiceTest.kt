@@ -1,6 +1,7 @@
 package it.pagopa.helpdeskcommands.services
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import it.pagopa.ecommerce.commons.client.NodeForwarderClient.NodeForwarderResponse
 import it.pagopa.ecommerce.commons.exceptions.RedirectConfigurationException
 import it.pagopa.ecommerce.commons.utils.RedirectUrlMappingConf
 import it.pagopa.generated.ecommerce.redirect.v1.dto.RefundRequestDto as RedirectRefundRequestDto
@@ -447,12 +448,7 @@ class CommandsServiceTest {
                 .idTransaction(transactionId)
         given(nodeForwarderRedirectApiClient.proxyRequest(any(), any(), any(), any()))
             .willReturn(
-                Mono.just(
-                    NodeForwarderClient.NodeForwarderResponse(
-                        redirectRefundResponseDto,
-                        Optional.empty()
-                    )
-                )
+                Mono.just(NodeForwarderResponse(redirectRefundResponseDto, Optional.empty()))
             )
         // test
         StepVerifier.create(

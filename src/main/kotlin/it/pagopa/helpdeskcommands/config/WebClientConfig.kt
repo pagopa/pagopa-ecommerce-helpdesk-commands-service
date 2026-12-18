@@ -3,6 +3,7 @@ package it.pagopa.helpdeskcommands.config
 import io.netty.channel.ChannelOption
 import io.netty.channel.epoll.EpollChannelOption
 import io.netty.handler.timeout.ReadTimeoutHandler
+import it.pagopa.ecommerce.commons.client.NodeForwarderClient as CommonsNodeForwarderClient
 import it.pagopa.generated.ecommerce.redirect.v1.dto.RefundRequestDto as RedirectRefundRequestDto
 import it.pagopa.generated.ecommerce.redirect.v1.dto.RefundResponseDto as RedirectRefundResponseDto
 import it.pagopa.generated.npg.api.PaymentServicesApi
@@ -70,6 +71,8 @@ class WebClientConfig {
         @Value("\${node.forwarder.readTimeout}") readTimeout: Int,
         @Value("\${node.forwarder.connectionTimeout}") connectionTimeout: Int
     ): NodeForwarderClient<RedirectRefundRequestDto, RedirectRefundResponseDto> {
-        return NodeForwarderClient(apiKey, backendUrl, readTimeout, connectionTimeout)
+        return NodeForwarderClient(
+            CommonsNodeForwarderClient(apiKey, backendUrl, readTimeout, connectionTimeout)
+        )
     }
 }
